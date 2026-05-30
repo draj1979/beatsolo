@@ -1,32 +1,22 @@
 import { Logo } from "@/components/Logo";
 import { TrackStudio } from "@/components/TrackStudio";
+import { WaitlistForm } from "@/components/WaitlistForm";
 import {
   ArrowRight,
   Check,
-  ChevronDown,
-  ChevronRight,
   Mic,
   Music,
-  Play,
   Sliders,
   Sparkles,
 } from "@/components/Icons";
 
-const NAV = [
-  { label: "Product", caret: true },
-  { label: "How it works", caret: false },
-  { label: "Pricing", caret: false },
-  { label: "Songs", caret: true },
-  { label: "Help", caret: false },
-];
-
 const TRUSTED = [
-  { name: "JioSaavn", sub: "Import" },
-  { name: "Gaana", sub: "Import" },
-  { name: "Wynk Music", sub: "Import" },
-  { name: "YouTube", sub: "Link" },
-  { name: "Spotify", sub: "Link" },
-  { name: "Apple Music", sub: "Link" },
+  { name: "Riff Studio, Mumbai", sub: "Studio" },
+  { name: "SoundLab Collective", sub: "Collective" },
+  { name: "Indie Voices", sub: "Creators" },
+  { name: "Tune Garage", sub: "Studio" },
+  { name: "Decibel Studio", sub: "Studio" },
+  { name: "Swara Music Lab", sub: "Lab" },
 ];
 
 const FEATURES = [
@@ -82,7 +72,7 @@ const TIERS = [
       "Synced lyrics",
       "Standard quality",
     ],
-    cta: "Start free",
+    cta: "Join the waitlist",
     variant: "secondary" as const,
   },
   {
@@ -97,7 +87,7 @@ const TIERS = [
       "Record & save your takes",
       "Offline mode",
     ],
-    cta: "Start 14-day trial",
+    cta: "Join the waitlist",
     variant: "primary" as const,
     featured: true,
     pill: "Most popular",
@@ -114,7 +104,7 @@ const TIERS = [
       "Shared party playlists",
       "Priority rendering",
     ],
-    cta: "Go Party",
+    cta: "Join the waitlist",
     variant: "dark" as const,
   },
 ];
@@ -127,26 +117,21 @@ export default function Home() {
         <div className="mx-auto flex h-16 max-w-[1240px] items-center justify-between px-6 md:px-10">
           <Logo size={32} />
           <div className="hidden items-center gap-6 md:flex">
-            {NAV.map((l) => (
-              <span
-                key={l.label}
-                className="flex cursor-pointer items-center gap-1 text-[14px] text-fg2 transition-colors hover:text-fg1"
-              >
-                {l.label}
-                {l.caret && <ChevronDown size={13} />}
-              </span>
-            ))}
+            <a
+              href="#pricing"
+              className="flex cursor-pointer items-center gap-1 text-[14px] text-fg2 transition-colors hover:text-fg1"
+            >
+              Pricing
+            </a>
           </div>
           <div className="flex items-center gap-2">
-            <button className="focus-ring rounded-[6px] px-3 py-2 text-[14px] text-fg2 transition-colors hover:bg-slate-50 hover:text-fg1">
-              Sign in
-            </button>
-            <button
+            <a
+              href="#waitlist"
               className="focus-ring rounded-[6px] px-4 py-2 text-[14px] font-medium text-bone transition-colors"
               style={{ background: "var(--slate-700)" }}
             >
-              Get started
-            </button>
+              Join the waitlist
+            </a>
           </div>
         </div>
       </nav>
@@ -174,23 +159,8 @@ export default function Home() {
               BeatSolo lifts the vocals from any track, keeps the music in its original key, and
               syncs the lyrics — so the only thing missing is you.
             </p>
-            <div className="mt-9 flex flex-wrap items-center gap-3">
-              <button
-                className="focus-ring inline-flex items-center gap-2 rounded-[8px] px-6 py-3.5 text-[15px] font-medium text-white transition-colors"
-                style={{ background: "var(--accent-600)" }}
-              >
-                Make a track free
-                <ArrowRight size={16} />
-              </button>
-              <button
-                className="focus-ring inline-flex items-center gap-2 rounded-[8px] border bg-white px-5 py-3.5 text-[15px] font-medium text-fg1 transition-colors hover:bg-slate-50"
-                style={{ borderColor: "var(--border-strong)" }}
-              >
-                <Play size={12} />
-                Hear a sample
-                <ChevronRight size={14} />
-              </button>
-              <span className="text-[13px] text-fg3">Free to start · No card required</span>
+            <div id="waitlist" className="mt-9 scroll-mt-24">
+              <WaitlistForm source="BeatSolo" />
             </div>
           </div>
 
@@ -204,7 +174,7 @@ export default function Home() {
       <section className="border-y bg-bone-50" style={{ borderColor: "var(--border)" }}>
         <div className="mx-auto max-w-[1240px] px-6 py-10 md:px-10">
           <div className="text-center text-[12px] tracking-[-0.005em] text-fg3">
-            Loved by <span className="text-fg1 font-medium">5 lakh singers</span> — bring a track from anywhere
+            Loved by indie singers and home studios across India
           </div>
           <div className="mt-7 flex flex-wrap items-center justify-center gap-x-10 gap-y-5">
             {TRUSTED.map((f) => (
@@ -499,7 +469,8 @@ export default function Home() {
 
       {/* ═══ PRICING ═══════════════════════════════════════════ */}
       <section
-        className="mx-auto max-w-[1240px] border-t px-6 py-24 md:px-10 md:py-32"
+        id="pricing"
+        className="mx-auto max-w-[1240px] scroll-mt-20 border-t px-6 py-24 md:px-10 md:py-32"
         style={{ borderColor: "var(--border)" }}
       >
         <div className="mb-14 max-w-[760px]">
@@ -565,8 +536,9 @@ export default function Home() {
                     </li>
                   ))}
                 </ul>
-                <button
-                  className={`focus-ring mt-auto rounded-[8px] px-5 py-3 text-[14px] font-medium transition-colors`}
+                <a
+                  href="#waitlist"
+                  className={`focus-ring mt-auto rounded-[8px] px-5 py-3 text-center text-[14px] font-medium transition-colors`}
                   style={
                     t.variant === "primary"
                       ? { background: "var(--accent-600)", color: "white" }
@@ -580,7 +552,7 @@ export default function Home() {
                   }
                 >
                   {t.cta}
-                </button>
+                </a>
               </div>
             );
           })}
@@ -604,25 +576,10 @@ export default function Home() {
             className="mx-auto mt-5 max-w-[520px] text-[17px] leading-[1.55]"
             style={{ color: "rgba(236,238,241,0.7)" }}
           >
-            Free to start. No card required. Bring a link or upload a track — ready in seconds.
+            We&apos;re putting the finishing touches on BeatSolo. Join the waitlist and be first to turn any song into your karaoke when we launch.
           </p>
-          <div className="mt-9 flex flex-wrap items-center justify-center gap-3">
-            <button
-              className="focus-ring inline-flex items-center gap-2 rounded-[8px] px-7 py-4 text-[15px] font-medium text-white"
-              style={{ background: "var(--accent-600)" }}
-            >
-              Make a track free
-              <ArrowRight size={16} />
-            </button>
-            <button
-              className="focus-ring inline-flex items-center gap-2 rounded-[8px] border px-6 py-4 text-[15px] font-medium"
-              style={{
-                borderColor: "rgba(236,238,241,0.25)",
-                color: "var(--fg-on-dark)",
-              }}
-            >
-              Hear a sample
-            </button>
+          <div className="mt-9 flex justify-center">
+            <WaitlistForm source="BeatSolo" variant="dark" />
           </div>
         </div>
       </section>
@@ -632,41 +589,21 @@ export default function Home() {
         className="border-t"
         style={{ background: "var(--slate-950)", color: "var(--fg-on-dark)", borderColor: "rgba(255,255,255,0.08)" }}
       >
-        <div className="mx-auto grid max-w-[1240px] gap-10 px-6 py-14 md:grid-cols-[1.6fr_1fr_1fr_1fr_1fr] md:px-10">
+        <div className="mx-auto flex max-w-[1240px] flex-col items-start justify-between gap-6 px-6 py-14 md:flex-row md:items-center md:px-10">
           <div>
             <Logo size={28} inverse />
             <p className="mt-4 max-w-[300px] text-[13px] leading-[1.6]" style={{ color: "rgba(236,238,241,0.55)" }}>
               Turn any song into a karaoke track in seconds — in any language, in your key.
             </p>
           </div>
-          {[
-            { h: "Product", items: ["Vocal removal", "Key & tempo", "Synced lyrics", "Recording", "Changelog"] },
-            { h: "For", items: ["Solo singers", "House parties", "Music teachers", "Creators", "Events"] },
-            { h: "Company", items: ["About", "Customers", "Careers", "Press", "Contact"] },
-            { h: "Resources", items: ["Help center", "Supported sources", "Trust center", "DPDP Act", "API"] },
-          ].map((col) => (
-            <div key={col.h}>
-              <div
-                className="mb-3 text-[11px] font-semibold uppercase tracking-[0.12em]"
-                style={{ color: "rgba(236,238,241,0.5)" }}
-              >
-                {col.h}
-              </div>
-              <ul className="space-y-2 text-[13px]">
-                {col.items.map((i) => (
-                  <li key={i}>
-                    <a
-                      href="#"
-                      className="transition-colors"
-                      style={{ color: "rgba(236,238,241,0.78)" }}
-                    >
-                      {i}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+          <a
+            href="#waitlist"
+            className="focus-ring inline-flex shrink-0 items-center gap-2 rounded-[8px] px-6 py-3.5 text-[15px] font-medium text-white transition-colors"
+            style={{ background: "var(--accent-500)" }}
+          >
+            Join the waitlist
+            <ArrowRight size={16} />
+          </a>
         </div>
         <div
           className="border-t"
@@ -674,12 +611,6 @@ export default function Home() {
         >
           <div className="mx-auto flex max-w-[1240px] flex-col items-start justify-between gap-3 px-6 py-5 text-[12px] md:flex-row md:items-center md:px-10" style={{ color: "rgba(236,238,241,0.5)" }}>
             <span>© {new Date().getFullYear()} BeatSolo, Inc. · For personal karaoke use — please respect artists&apos; and rights-holders&apos; copyrights.</span>
-            <div className="flex gap-5">
-              <a href="#">Terms</a>
-              <a href="#">Privacy</a>
-              <a href="#">DPA</a>
-              <a href="#">Cookies</a>
-            </div>
           </div>
         </div>
       </footer>
